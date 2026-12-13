@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles DiD's real sources (all but Program.cs) with a fake AFC phone, for checks without an iPhone.
+       How to run it: README.md, section Tests. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>DiD</RootNamespace>
+    <AssemblyName>DiDHarness</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\*.cs" Exclude="..\src\Program.cs" />
+    <Compile Include="Harness.cs" />
+    <EmbeddedResource Include="..\Assets\cat.jpg" LogicalName="DiD.cat.jpg" />
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="plist-cil" Version="2.3.1" />
+    <PackageReference Include="winfsp.net" Version="2.1.25156" />
+  </ItemGroup>
+</Project>

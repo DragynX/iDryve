@@ -1,0 +1,6 @@
+# Text files are stored with LF line endings; Git converts them on checkout as each clone is set up.
+* text=auto
+*.cer binary
+*.ico binary
+*.jpg binary
+*.png binary

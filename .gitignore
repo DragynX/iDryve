@@ -1,0 +1,11 @@
+# Build output (dotnet build / publish)
+bin/
+obj/
+.vs/
+*.user
+
+# Installers made by installer\build.ps1 (about 38 MB each)
+dist/
+
+# Third-party WinFsp MSI; build.ps1 says where to download it
+installer/deps/
